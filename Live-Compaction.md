@@ -1,18 +1,16 @@
-## What is SWAL
+# What is SWAL
 SWAL stands for the "Sirius Write Ahead Log". This provides atomicity, durability and isolation. However this solution was designed with the Sirius In Memory Distributed Data Store and not for a Database.
-
 ## Key Attributes
-### SWAL Format 
+### SWAL Format
 The entries into the SWAL le are idempotent so by exposing them in data le along with the keys in the keys le allows us to do compaction at runtime or "live".
-### Live Compact 
+### Live Compaction 
 Live compaction is a technique that lets any program that uses the Sirius library be able to compact the data written to its Write Ahead Log (WAL) during runtime.
-### Replay-ability 
-Iterating over all of the events in the log, in strict order, should be possible and ecient.
-### Compact-ability 
+### Replay-ability 
+Iterating over all of the events in the log, in strict order, should be possible and efficient.
+### Compact-ability 
 Receiving an unbounded stream of events the write-ahead log may grow without bound. With the observation that any event in the log may nullify some set of previous events, there must be a way to transform a log to a format in which those nullied events are removed. This provides a means for bounding log growth.
-### Efficient Random Access 
+### Efficient Random Access 
 It must be possible to eciently select an arbitrary subrange of events from a log.
-
 ## Compaction
 Live compact uses a new SWAL implementation. A newly segmented SWAL uses the original backend les, but structures them in directories known as Segments. It splits o new Segments after a congurable number of events. A newly-split segment has a numerical "name", which is the previous segment's name + 1.
  
