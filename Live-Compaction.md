@@ -10,7 +10,7 @@ Iterating over all of the events in the log, in strict order, should be possible
 ### Compact-ability 
 Receiving an unbounded stream of events the write-ahead log may grow without bound. With the observation that any event in the log may nullify some set of previous events, there must be a way to transform a log to a format in which those nullied events are removed. This provides a means for bounding log growth.
 ### Efficient Random Access 
-It must be possible to eciently select an arbitrary subrange of events from a log.
+It must be possible to efficiently select an arbitrary subrange of events from a log.
 ## Compaction
 Live compact uses a new SWAL implementation. A newly segmented SWAL uses the original backend les, but structures them in directories known as Segments. It splits o new Segments after a congurable number of events. A newly-split segment has a numerical "name", which is the previous segment's name + 1.
  
@@ -32,7 +32,6 @@ were not found in keys(S)
 There is no internal compaction of a segment. This may be a future
 enhancement.
 
-
 Figure 1: Compaction in motion with compacting segments and 1 active segment
 
 ## Compacting
@@ -47,7 +46,7 @@ Figure 3: The nal stage that shows compacted segments and with merging and one 
 Live compaction can be enabled by setting the following parameter; COMPACTION_SCHEDUKE_MINS(sirius.log.compaction-schedule-mins) option to and non-zero value. The default vale is set to 0(OFF) and the size of the segments is determined by the conguration option LOG_EVENTS_PER_SEGMENT
 #### Choosing a Segment Size
 The default size per a segment is set to 1 million entries per segment(FILE). The system should be able to apply the keys of a newly closed "inactive" Seg-ment in compaction, faster than a new Segment lls up. In other words, you should choose a segment size so that compaction can keep up with updates."
-##Pseudo code
+``` python
 S = maxeventspersegment (1)
 N = numberofuniquekeysinWAL (2)
 r(w) = rateofwritesintosystem(events=sec) (3)
@@ -55,3 +54,4 @@ r(c) = rateofcompactioninsystem (4)
 Roughly, speed at which events can be read and then re-written to disk (events/sec).
 You must guarantee.
 S > (N  r(w))=r(c) (5)
+```
