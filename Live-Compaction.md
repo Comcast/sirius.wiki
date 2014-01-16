@@ -17,6 +17,7 @@ It must be possible to eciently select an arbitrary subrange of events from a l
 Live compact uses a new SWAL implementation. A newly segmented SWAL uses the original backend les, but structures them in directories known as Segments. It splits o new Segments after a congurable number of events. A newly-split segment has a numerical "name", which is the previous segment's name + 1.
  
 Pseudo Code
+``` scala
 These segments are divided into two parts:
 - inactive, which consist of the read-only files from closed segments
 - active, which is where new writes are applied
@@ -29,7 +30,7 @@ were not found in keys(S)
 - for each inactive segment S', where there exists S'.compacting
 - replace S' with S'.compacting
 - mark S.keys-applied = true
-
+```
 There is no internal compaction of a segment. This may be a future
 enhancement.
 
@@ -54,6 +55,5 @@ N = numberofuniquekeysinWAL (2)
 r(w) = rateofwritesintosystem(events=sec) (3)
 r(c) = rateofcompactioninsystem (4)
 Roughly, speed at which events can be read and then re-written to disk (events/sec).
-
-You must guarantee..
+You must guarantee.
 S > (N  r(w))=r(c) (5)
