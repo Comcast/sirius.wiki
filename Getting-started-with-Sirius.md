@@ -1,8 +1,3 @@
-======
-
-A simple reference application that helps developers get started with using the Sirius library
-
-
 Basic interaction with the sample app
 ======
 
