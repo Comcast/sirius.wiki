@@ -1,4 +1,3 @@
-Getting Started Tutorial
 ======
 
 This tutorial used code snippets from a simple application that uses the Sirius library to provide
