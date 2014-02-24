@@ -1,7 +1,12 @@
 ======
 
-The examples below use modified code snippets from our [reference applications](../../sirius-reference-app) which
-implement simple datastores using the Sirius library.
+Configuring and instantiating Sirius requires the following steps:
+- implement a RequestHandler, which will build your app-specific in-memory data structures
+- build a configuration object for Sirius
+- create an instance of Sirius using `SiriusFactory.createInstance`
+- await Sirius initialization
+
+These steps are described in more detail below. The included examples use modified code snippets from our [reference applications](../../sirius-reference-app) which implement simple datastores using the Sirius library.
 
 ####Implementing a RequestHandler
 
