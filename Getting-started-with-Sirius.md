@@ -1,7 +1,6 @@
 ======
 
-This tutorial used code snippets from a simple application that uses the Sirius library to provide
-a simple distribute and consistent data store. We will first walk through the steps to write a Sirius powered application.
+This tutorial used code snippets from our [reference applications](../../sirius-reference-app) which implement a simple distributed and consistent data store using the Sirius library. We will first walk through the steps to write a Sirius powered application.
 
 When developing with Sirius there are four blocks that you need. A Sirius representation, some class
 that configures what will be your Sirius Implementation. A RequestHandler class that extends the Sirius
