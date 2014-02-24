@@ -70,9 +70,10 @@ is not used directly, but instead it is inserted into Sirius's workflow for upda
 in-memory datastore.  Although Sirius does not require a thread safe backend, in order to safely deal with concurrent
 backend operations (and avoid
 [ConcurrentModificationException](http://docs.oracle.com/javase/7/docs/api/java/util/ConcurrentModificationException.html)
-), it is likely the backend will require some kind of synchronized behaviour. As you can see, Sirius uses a very simple
-interface for managing a memory based backend. So as long as a backend is maintainable with this interface, an
-implementor can make the datastore as simple or complex as they need.
+), it is likely the backend will require some kind of synchronized behaviour.
+
+As you can see, Sirius uses a very simple interface for managing a memory based backend. So as long as a backend is
+maintainable with this interface, an implementor can make the datastore as simple or complex as they need.
 
 ####Configuring Sirius
 
@@ -90,8 +91,8 @@ siriusConfig.setProp(SiriusConfiguration.CLUSTER_CONFIG(), "/path/to/cluster.con
 siriusConfig.setProp(SiriusConfiguration.LOG_LOCATION(), "/path/to/UberStore");
 ```
 
-- *host* - host of this Sirius / akka node
-- *port* - port of this Sirius / akka node
+- *host* - host of this Sirius / akka node (see cluster config below)
+- *port* - port of this Sirius / akka node (see cluster config below)
 - *cluster config* - path to cluster config containing sirius / akka endpoints of all other nodes
 - *log location* - path of directory to store the transaction log
 
@@ -100,13 +101,16 @@ A typical cluster config will look something like
 ```
 # specify actors in cluster, one per line, as akka addresses
 
-akka.tcp://sirius-2552@localhost:2552/user/sirius
-akka.tcp://sirius-2552@localhost:2553/user/sirius
-akka.tcp://sirius-2552@localhost:2554/user/sirius
+akka.tcp://sirius-system@localhost:2552/user/sirius
+akka.tcp://sirius-system@localhost:2553/user/sirius
+akka.tcp://sirius-system@localhost:2554/user/sirius
 
 ```
 
-TODO: add link to configuration page
+The cluster config file must have the same host and port as the configuration.  For instance, you can't use the ip in
+one place and the host in another.
+
+See [[Getting started with Sirius]] for more configuration details
 
 ####Running Sirius
 
@@ -136,6 +140,8 @@ if (!siriusImpl.isOnline() ) {
 }
 ```
 
+When issue [#17](../issues/17) is done, this should be a lot easier.
+
 ####Using Sirius
 
 [Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala) has the following methods
@@ -146,12 +152,17 @@ if (!siriusImpl.isOnline() ) {
 - *boolean isOnline()*
 
 The data operations are very similar to data operations in
-[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala).  When calling any
-data operations, the transaction log is first updated, then appropriate
-[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) methods are called
-and finally the other nodes in the cluster are updated by forcing them to follow the same workflow.  Although used
-behind the scenes to ensure consistency, generally `enqueueGet(String key)` is not called at the application level.
-Instead gets are performed directly against the underlying datastore.  The extra serialization steps that Sirius adds
-when calling `enqueueGet(String key)` to get the same answer are rarely justified.
+[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala).  When calling
+`enqueuePut` or `enqueueDelete` the following occurs
+
+- nodes coordinate to reach consensus on ordering
+- data is sent to other nodes to ensure consistency
+- data is persisted to the UberStore
+- appropriate [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) method
+is called
+
+`enqueueGet(String key)` is rarely used.  Instead gets are generally performed directly against the underlying
+datastore.  The extra serialization steps that Sirius adds when calling `enqueueGet(String key)` to get the same answer
+are rarely justified.
 
 To see runnable examples, please checkout our [reference applications](../../sirius-reference-app)
