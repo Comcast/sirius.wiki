@@ -110,7 +110,7 @@ akka.tcp://sirius-system@localhost:2554/user/sirius
 The cluster config file must have the same host and port as the configuration.  For instance, you can't use the ip in
 one place and the host in another.
 
-See [[Getting started with Sirius]] for more configuration details
+See [[Configuring Sirius]] for more configuration details
 
 ####Running Sirius
 
