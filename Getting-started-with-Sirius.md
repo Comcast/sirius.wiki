@@ -1,32 +1,32 @@
 ======
 
-The tutorial below uses modified code snippets from our [reference applications](../../sirius-reference-app) which implement simple distributed and consistent data stores using the Sirius library. We will first walk through the steps to write a Sirius powered application.
+Configuring and instantiating Sirius requires the following steps:
+- implement a RequestHandler, which will build your app-specific in-memory data structures
+- build a configuration object for Sirius
+- create an instance of Sirius using `SiriusFactory.createInstance`
+- await Sirius initialization
 
-When developing with Sirius there are four blocks that you need. A Sirius representation, some class
-that configures what will be your Sirius Implementation. A RequestHandler class that extends the Sirius
-RequestHandle trait/interface, overriding the handleGet, handlePut and handleDelete method. A controller
-class that determines when and what data gets written to or read from Sirius. And finally a implementation
-of some in memory data store.
+These steps are described in more detail below. The included examples use modified code snippets from our [reference applications](../../sirius-reference-app) which implement simple datastores using the Sirius library.
 
-Configuring Sirius: Here we configure what the cluster will look like, how many, how often they message
-each other etc.
-    ```java
-    public SiriusImpl initializeSirius(RequestHandler requestHandler,
-    		String siriusLog, String clusterConfig, int siriusPort){
-    ```
+####Implementing a RequestHandler
 
-####Implementing a RequestHandler with a Simple Backend
-
+To use the Sirius library,
+[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) must be implemented.
 The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala)
-has three methods to implement:
+has three methods:
 
 - *handleGet(String key)* - retrieves data from the backend
 - *handlePut(String key, byte[] body)* - updates or creates an item
 - *handleDelete(String key)* - deletes an item
 
-A complex Sirius application will probably have the backend logic separated into a separate classes, but to keep this example simple our [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) will use a [ConcurrentHashMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentHashMap.html) as the backend implementation.  The [groovy reference application](https://github.com/Comcast/sirius-reference-app/blob/master/groovy/siriusShell.groovy#L142) demonstrates this type of implementation
+A complex Sirius application will probably have the backend logic separated into other classes, but to keep this
+example simple the [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala)
+will use a [ConcurrentHashMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentHashMap.html) as
+the backend implementation.  The
+[groovy reference application](https://github.com/Comcast/sirius-reference-app/blob/master/groovy/siriusShell.groovy#L142)
+demonstrates this type of implementation
 
-``` groovy
+```groovy
 public class DefaultRequestHandler implements RequestHandler {
     private static final String OK = "ok"
 
@@ -70,41 +70,104 @@ public class DefaultRequestHandler implements RequestHandler {
 }
 ```
 
-The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) implementation not used directly, but instead it is inserted into Sirius's workflow for updating and retrieving data.   
+The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) implementation
+is not used directly, but instead it is inserted into Sirius's workflow for updating and retrieving data from the
+in-memory datastore.  Although Sirius does not require a thread safe backend, in order to safely deal with concurrent
+backend operations (and avoid
+[ConcurrentModificationException](http://docs.oracle.com/javase/7/docs/api/java/util/ConcurrentModificationException.html)
+), it is likely the backend will require some kind of synchronized behaviour.
 
-Here we are only interested in the handlePut and handleGet. When you
-issue an enqueuePut the underlying Sirius library also fires the corresponding RequestHandler’s handlePut
-method. when you issue an enqueueGet the Sirius library then fires the corresponding RequestHandler’s
-handleGet method.
-   ```java
-    public SiriusResult handleGet(String key)
-    	map.get(key)
-    public SiriusResult handlePut(String key, byte[] data)
-    	map.put(key,data)
-    public SiriusResult handleDelete(String key)
-    	map.remove(key)
+As you can see, Sirius uses a very simple interface for managing a memory based backend. So as long as a backend is
+maintainable with this interface, an implementor can make the datastore as simple or complex as they need.
 
+####Configuring Sirius
 
+Before booting up Sirius, a
+[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) needs to
+be constructed.  The simplest
+[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) would
+look something like
 
-    public SiriusResult handlePut(String key, byte[] body){
-        logger.trace("Handling a PUT {}-size:{}", key, body);
+```java
+SiriusConfiguration siriusConfig = new SiriusConfiguration();
+siriusConfig.setProp(SiriusConfiguration.HOST(), "localhost");
+siriusConfig.setProp(SiriusConfiguration.PORT(), 2552);
+siriusConfig.setProp(SiriusConfiguration.CLUSTER_CONFIG(), "/path/to/cluster.config");
+siriusConfig.setProp(SiriusConfiguration.LOG_LOCATION(), "/path/to/UberStore");
+```
 
-        Container container = Container.deserialize(body);
-        InMemoryDataStore.IMS.createContainer(container);
-        if(container != null){
-           return SiriusResult.some(OK);
-        }
-        else{
-            return SiriusResult.none();
-        }
+- *host* - host of this Sirius / akka node (see cluster config below)
+- *port* - port of this Sirius / akka node (see cluster config below)
+- *cluster config* - path to cluster config containing sirius / akka endpoints of all other nodes
+- *log location* - path of directory to store the transaction log
 
+A typical cluster config will look something like
+
+```
+# specify actors in cluster, one per line, as akka addresses
+
+akka.tcp://sirius-system@localhost:2552/user/sirius
+akka.tcp://sirius-system@localhost:2553/user/sirius
+akka.tcp://sirius-system@localhost:2554/user/sirius
+
+```
+
+The cluster config file must have the same host and port as the configuration.  For instance, you can't use the ip in
+one place and the host in another.
+
+See [[Configuring Sirius]] for more configuration details
+
+####Running Sirius
+
+Once [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) and
+[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) have been
+implemented and instantiated, use `SiriusFactory.createInstance(RequestHandler requestHandler,
+SiriusConfig siriusConfig)` to create a
+[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala) instance.  Before using
+[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala), one should wait until it is online.
+To do this, periodically check the `isOnline()` method.  For example
+
+```java
+System.out.println("Waiting for sirius to boot.");
+Long waitTime = System.currentTimeMillis() + timeout;
+Long sleepTime = 100L;
+while (!siriusImpl.isOnline() && System.currentTimeMillis() < waitTime) {
+    try {
+        Thread.sleep(sleepTime);
+    } catch (InterruptedException e) {
+        // we're the only ones here, nobody's going to interrupt us.
+        // and if it does happen, well, just keep waiting for sirius to start anyway.
     }
+}
 
-    public SiriusResult handleDelete(String key){......}
-   ```
+if (!siriusImpl.isOnline() ) {
+    throw new IllegalStateException("Sirius failed to boot in " + timeout + "ms");
+}
+```
 
-Storing Data in Sirius: Storing data in Sirius is simple. You can do an enqueueGet, enqueuePut or enqueueDelete.
-    ```java
-    Future <SiriusResult> future = sirius.enqueuePut(key, bytes)
-    Future <SiriusResult> future = sirius.enqueueGet(key)
-    ```
+When issue [#17](../issues/17) is done, this should be a lot easier.
+
+####Using Sirius
+
+[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala) has the following methods
+
+- *Future<SiriusResult> enqueueGet(String key)*
+- *Future<SiriusResult> enqueuePut(String key, byte[])*
+- *Future<SiriusResult> enqueueDelete(String key)*
+- *boolean isOnline()*
+
+The data operations are very similar to data operations in
+[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala).  When calling
+`enqueuePut` or `enqueueDelete` the following occurs
+
+- nodes coordinate to reach consensus on ordering
+- data is sent to other nodes to ensure consistency
+- data is persisted to the UberStore
+- appropriate [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) method
+is called
+
+`enqueueGet(String key)` is rarely used.  Instead gets are generally performed directly against the underlying
+datastore.  The extra serialization steps that Sirius adds when calling `enqueueGet(String key)` to get the same answer
+are rarely justified.
+
+To see runnable examples, please checkout our [reference applications](../../sirius-reference-app)
