@@ -24,6 +24,8 @@ has three methods to implement:
 - *handlePut(String key, byte[] body)* - updates or creates an item
 - *handleDelete(String key)* - deletes an item
 
+A complex Sirius application will probably have the backend logic separated into a separate class, but to keep this example simple our [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) will use a [ConcurrentHashMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentHashMap.html) as the backend implementation.  
+
 Here we are only interested in the handlePut and handleGet. When you
 issue an enqueuePut the underlying Sirius library also fires the corresponding RequestHandler’s handlePut
 method. when you issue an enqueueGet the Sirius library then fires the corresponding RequestHandler’s
