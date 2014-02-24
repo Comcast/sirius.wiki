@@ -15,7 +15,16 @@ each other etc.
     		String siriusLog, String clusterConfig, int siriusPort){
     ```
 
-Implementing a RequestHandler: Here we are only interested in the handlePut and handleGet. When you
+####Implementing a RequestHandler with a Simple Backend
+
+The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala)
+has three methods to implement:
+
+- *handleGet(String key)* - retrieves data from the backend
+- *handlePut(String key, byte[] body)* - updates or creates an item
+- *handleDelete(String key)* - deletes an item
+
+Here we are only interested in the handlePut and handleGet. When you
 issue an enqueuePut the underlying Sirius library also fires the corresponding RequestHandler’s handlePut
 method. when you issue an enqueueGet the Sirius library then fires the corresponding RequestHandler’s
 handleGet method.
