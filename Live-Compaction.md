@@ -1,7 +1,7 @@
 ## Compaction
-In order to use live compaction in Sirius, you must choose a SiriusLog implementation that supports it. Currently, SegmentedUberStore (Set the config property `SiriusConfiguration.LOG_VERSION_ID` to `SEGMENTED_1.0`) is the only SiriusLog that supports live compaction.
+In order to use live compaction in Sirius, you must choose a SiriusLog implementation that supports it. Currently, SegmentedUberStore (Set the config property `SiriusConfiguration.LOG_VERSION_ID` to "SEGMENTED_1.0") is the only SiriusLog that supports live compaction.
 
-A SegmentedUberStore is very similar to a traditional UberStore, but instead of a single, large data/index pair, the backend is split into *segments*. There is only one segment ever open for writing (called *active*), and when it reaches the maximum number of events, specified by `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, a new segment is opened. A newly-split segment has a numerical "name", which is the previous segment's name + 1. These names monotonically increase.
+A SegmentedUberStore is very similar to a traditional UberStore, but instead of a single large data/index pair, the backend is split into _segments_. There is only one segment ever open for writing (called _active_), and when it reaches the maximum number of events, specified by `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, a new segment is opened. A newly-split segment has a numerical "name", which is the previous segment's name + 1. These names monotonically increase.
 
 The key idea in live compaction is this: since events in the log are idempotent, an event in the WAL overrides any number of previous events with the same key. Thus, in a given Segment, all keys necessarily override any matching keys from previous Segments. To compact, we will "apply" keys from segments to previous segments – removing the matching events from the previous segments.
 
@@ -21,8 +21,7 @@ Compaction consists of:
     - replace S' with S'.compacting
   - mark S.keys-applied = true
 ```
-There is no internal compaction of a segment. This may be a future
-enhancement.
+There is no internal compaction of a segment. This may be a future enhancement.
 
 ###Segment Merging
 Merging is the process where adjacent compacted segments are combined. When two adjacent segments have an aggregate size less than the `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, and both have had their keys applied in compaction, they can be merged into one. After a round of compaction has finished, a round of merges will be triggered. The time to do this will be included in the "compaction time" metric. It shouldn't be much in the general case.
