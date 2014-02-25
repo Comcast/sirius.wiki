@@ -2,8 +2,8 @@
 
 Sirius requires a
 [SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) instance
-and a cluster config file for configuration.  For details on how these configurations are used in a Sirius application,
-see [[Getting started with Sirius]].  Configuration is discussed below.
+and a cluster configuration file for configuration.  For details on how these configurations are used in a Sirius 
+application, see [[Getting started with Sirius]].  Configuration is discussed below.
 
 ####Common SiriusConfiguration Options
 For a full list of configuration options, see the
@@ -20,7 +20,19 @@ messages.
 - *sirius.membership.config-path (SiriusConfiguration.CLUSTER_CONFIG())* - specifies the path to the cluster config
 file
 
-####Cluster Config
+####Cluster Configuration
+The cluster configuration file lists all actors in a cluster.  Here is an example configuration file:
 
+```
+akka.tcp://sirius-system@foo.com:2552/user/sirius
+akka.tcp://sirius-system@bar.com:2552/user/sirius
+akka.tcp://sirius-system@baz.com:2552/user/sirius
+
+```
+
+As discussed above, if a node is participating in the cluster, the host property `sirius.akka.host` in
+[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) must be
+the same as what is listed in the cluster configuration file.  One can't use the ip in one place while using the host in
+another.
 
 
