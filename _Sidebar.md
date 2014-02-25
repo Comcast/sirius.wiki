@@ -10,14 +10,14 @@
 
 **Developing Sirius**
 
-[The Basics](Developing Basics)
+[The Basics](Developing Basics)  
 [Contributing Guildelines](/Comcast/sirius/blob/master/CONTRIBUTING.md)  
 [License](/Comcast/sirius/blob/master/LICENSE)  
 
 **Transaction Log**
 
 [Implementation](Transaction Log)  
-[[Live-Compaction]]
+[[Live-Compaction]]  
 [[waltool]]  
 
 **Other**
