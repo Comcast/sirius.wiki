@@ -1,5 +1,8 @@
-# What is Sirius
-Sirius is a distributed in-memory datastore library that handles ordering and distribution of updates across a cluster of nodes. 
+Sirius is a library for distributing and coordinating data updates amongst a cluster of nodes. It handles building an absolute ordering for updates that arrive in the cluster, ensuring that all nodes are in sync, and persisting the updates on each node. These updates are generally used to build in-memory data structures on each node, allowing applications using Sirius to have direct access to native data structures representing up-to-date data. Sirius does not, however, build these data structures itself -- instead, the client application supplies a callback handler, which allows developers using Sirius to build whatever structures are most appropriate for their application.
+
+Said another way: Sirius enables a cluster of nodes to keep developer-controlled in-memory data structures in sync and up-to-date, allowing I/O-free access to shared information.
+
+-----
 
 Sirius uses the [Multi-Paxos](http://www.cs.cornell.edu/home/rvr/Paxos/paxos.pdf) algorithm to order the updates and to generate consensus within the cluster. Along with Multi-Paxos Sirius uses a catch-up algorithm to achieve eventual consistency across the cluster. A Sirius cluster is able to tolerate `ceil(n/2 - 1)` (where n is the number of nodes in a cluster) of concurrently failing nodes in a cluster and still continue to function. Once beyond this failure threshold, no updates to the datastore can be accepted until the number of failing nodes is back to or under the threshold.
 
