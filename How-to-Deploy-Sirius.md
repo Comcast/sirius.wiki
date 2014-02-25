@@ -1,5 +1,12 @@
 ====
+
+Sirius is not a standalone application, so application deployment depends on the application using the library.  This
+could be a war running in a servlet container, a runnable jar, or maybe even a script.  That said, depending on data
+volume, fault tolerance and the systems it is running on, system requirements and setup strategies can become more
+relevant.
+
 ####System Requirements
+
 - Java 6+ / JVM application using the Sirius library (see [[Getting started with Sirius]])
 - Enough RAM for the implemented in-memory backend
 - Enough RAM for [[Live-Compaction]] if enabled
@@ -18,7 +25,7 @@ of machines makes little sense. For instance, assuming you have 4 nodes, 3 healt
 so only one can go down before write operations begin to fail.  So to maintain the same fault tolerance,
 3 nodes should be used instead (2 needed for consensus, one can go down).
 
-To maintain decent throughput, node counts should be 3, 5 or 7 on most systems.
+To maintain decent throughput, consensus clusters should have 3, 5 or 7 nodes.
 
 ####Follow the Leader
 
