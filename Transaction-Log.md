@@ -1,4 +1,4 @@
-#Transaction log
+====
 Before applying any update to the in-memory state it is first written to some persistent storage, then applied to memory asynchronously. It is important to note that this persistent storage must implement an ordering of the updates so that the updates can be read from the persistent storage in the order they are applied to the in-memory state. The transaction log is a replaceable component in the system.
 
 At a basic level the transaction log needs to implement a function to write to the transaction log in order, perform an ordered traversal of entries in the log over a range of entries, compact the log, return the next sequece number, and the size of the transaction log.
