@@ -18,3 +18,5 @@
 [[Operational Goodness]]  
 [[Use Cases]]  
 [[When to use Sirius]]  
+[Contributing](/Comcast/sirius/blob/master/CONTRIBUTING.md)  
+[License](/Comcast/sirius/blob/master/LICENSE)  
