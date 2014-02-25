@@ -1,4 +1,3 @@
-## Compaction
 In order to use live compaction in Sirius, you must choose a SiriusLog implementation that supports it. Currently, SegmentedUberStore (Set the config property `SiriusConfiguration.LOG_VERSION_ID` to "SEGMENTED_1.0") is the only SiriusLog that supports live compaction.
 
 A SegmentedUberStore is very similar to a traditional UberStore, but instead of a single large data/index pair, the backend is split into _segments_. There is only one segment ever open for writing (called _active_), and when it reaches the maximum number of events, specified by `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, a new segment is opened. A newly-split segment has a numerical "name", which is the previous segment's name + 1. These names monotonically increase.
