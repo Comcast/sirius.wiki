@@ -5,7 +5,7 @@
 [[Getting started with Sirius]]  
 [[Configuring Sirius]]  
 [[How to Deploy Sirius]]  
-[Reference Applications](../sirius-reference-app)
+[Reference Applications](/Comcast/sirius/sirius-reference-app)
 
 **Transaction log**
 
