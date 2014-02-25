@@ -2,7 +2,7 @@
 [[Getting started with Sirius]]  
 [[Configuring Sirius]]  
 Transaction log
-- [Implementation | Transaction Log]
+- [Implementation](Transaction Log)
 - [[Live-Compaction]]  
 
 [[How to Deploy Sirius]]  
