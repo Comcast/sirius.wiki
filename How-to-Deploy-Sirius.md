@@ -13,4 +13,4 @@ TODO:backup uberstore, jmx monitoring, etc.
 
 ####Hints and Tricks
 TODO:adding new nodes against a system with a lot of data, firewalls, nodes down for a long time, adding nodes during
-real time, etc.
+runtime, etc.
