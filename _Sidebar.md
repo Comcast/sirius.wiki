@@ -9,10 +9,10 @@
 
 **2. Transaction log**
 
-[Implementation](Transaction Log)
-
+[Implementation](Transaction Log)  
 [[Live-Compaction]]  
 
 **3. Other**
+
 [[Operational Goodness]]  
 [[Use Cases]]  
