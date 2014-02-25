@@ -9,7 +9,7 @@ application, see [[Getting started with Sirius]].  Configuration is discussed be
 For a full list of configuration options, see the
 [SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) source
 code (TODO: make this a link to the scala doc when available).  The most common
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) are listed
+[SiriusConfiguration] (../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) options are listed
 below.
 
 - *sirius.akka.host* (`SiriusConfiguration.HOST()`) - specifies the akka host name that the application listens to for
