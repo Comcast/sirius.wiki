@@ -1,6 +1,10 @@
 ====
 ####System Requirements
-TODO:java 6+ application, enough space (RAM and disk space), config file the same across all nodes
+- Java 6+ / JVM application using the Sirius library (see [[Getting started with Sirius]])
+- Enough RAM for the implemented in-memory backend
+- Enough disk space for the transaction logs
+- Akka ports are open between nodes (2552 by default)
+- Cluster config file is the same across all nodes
 
 ####Standard Setup
 TODO:all nodes are in cluster, optimal node count, failure details
