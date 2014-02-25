@@ -14,6 +14,6 @@
 
 **Other**
 
-[[How Sirius Works]]  
+[[How Sirius Works]]
 [[Operational Goodness]]  
 [[Use Cases]]  
