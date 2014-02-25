@@ -10,19 +10,22 @@
 ####Standard Setup
 
 After writing a Sirius application, the application will be deployed to one or more machines.  A standard setup will
-have each application participate in consensus by having their akka endpoint in the
-[cluster config](Configuring-Sirius#wiki-cluster-configuration) file that is shared across all applications.  Consensus
-requires a majority, so deploying across an even number of machines makes little sense.  If you are clustering Sirius, a
-decent node count is somewhere around 3 to 7.  Node counts after 7 generally lead to enough throughput
-degradation that it is not worth it.  The more nodes you have the more fault tolerant Sirius is.  For instance, if you
-have 3 nodes, to maintain consensus for write operations, no more than 1 node can go down.  If you have 7 nodes, then no
-more than 3 nodes can go down while still maintaining consensus.
+have each application participate in consensus by adding their akka endpoint to the
+[cluster config](Configuring-Sirius#wiki-cluster-configuration) file which is shared across all applications.
+
+For write operations, a consensus (simple majority) is required across the cluster; so deploying across an even number
+of machines makes little sense. For instance, assuming you have 4 nodes, 3 healthy nodes are required for consensus,
+so only one can go down before write operations begin to fail.  So to maintain the same fault tolerance,
+3 nodes should be used instead (2 needed for consensus, one can go down).
+
+To maintain decent throughput, node counts should be 3, 5 or 7 on most systems.
 
 ####Follow the Leader
 
 Not all Sirius nodes have to participate in consensus.  You can have nodes that use a cluster config where their
 endpoint is not represented.  In these situations, the node will periodically read data from the cluster in the cluster
-file, but will not be able to participate in write operations.
+file, but will not be able to participate in write operations.  You can have as many read only nodes as you need with
+marginal impact on the system.
 
 ####Maintenance
 TODO:backup uberstore, jmx monitoring, etc.
@@ -33,5 +36,6 @@ TODO:backup uberstore, jmx monitoring, etc.
 with `SiriusConfiguration.MEMBERSHIP_CHECK_INTERVAL`.  The default is 30 seconds.
 
 - Catch Up - A new node will not be online until all data has been ingested.  In order to avoid consensus issues, it
-could be better to start it as a follower node and then add it to the cluster.  One could also scp the UberStore to the
-new node and then fire it up.  These methods could also be applied to a node that has been down for a long time.
+might be better to start it as a follower node and then add it to the cluster after catch up.  One could also scp the
+UberStore to the new node and then fire it up.  These methods could also be applied to a node that has been down for a
+long time.
