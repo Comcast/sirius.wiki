@@ -26,7 +26,7 @@ There is no internal compaction of a segment. This may be a future enhancement.
 Merging is the process where adjacent compacted segments are combined. When two adjacent segments have an aggregate size less than the `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, and both have had their keys applied in compaction, they can be merged into one. After a round of compaction has finished, a round of merges will be triggered. The time to do this will be included in the "compaction time" metric. It shouldn't be much in the general case.
 
 ### Configuring Live Compaction
-Live compaction can be enabled by setting the `SiriusConfig.COMPACTION_SCHEDULE_MINS` parameter to a non-zero value. This parameter is set to 0 by default, which effectively turns compaction off. You should also choose a segment size (see below) and configure it with the `SiriusConfig.LOG_EVENTS_PER_SEGMENT` parameter.
+Live compaction can be enabled by setting the `SiriusConfiguration.COMPACTION_SCHEDULE_MINS` parameter to a non-zero value. This parameter specifies the number of minutes between compaction calls. It is set to 0 by default, which effectively turns compaction off. You should also choose a segment size (see below) and configure it with the `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT` parameter.
 
 #### Choosing a Segment Size
 There are a number of factors that go into this decision, but first and foremost, you want your choice to satisfy the following statement:
@@ -55,10 +55,15 @@ S > (50M * 250) / 35K =~ 360K
 ```
 Max Segment Size needs to be at least 360,000 or so.
 
-#### Other Factors
+### Other Factors
 
-That said, there are a few other factors to help determine Segment size:
-
+Other factors in determining segment size:
 * Heap usage of compaction increases with Segment size. The exact amount will depend on your data set, but we've seen around 200MB per million events in a Segment. So, 2M will net you around 400MB of extra heap usage during compaction.
 * The higher the segment size, the higher the possibility for duplicate keys within a segment. Since internal compaction of segments is not implemented, these will not be compacted away until a future segment applies this key in compaction. Depending on your update patterns, this may be worth noting.
-* The higher the segment size, the quicker the original compaction step will be. This is a one-time cost, so it's probably not a good reason to choose any particular value, but it's worth knowing. The original compaction should really take along the lines of _O(N * N/S)_ time.
+* The higher the segment size, the quicker the original compaction step will be. This is a one-time cost, so it's probably not a good reason to choose any particular value, but it's worth knowing. The original compaction should really take along the lines of _O(N * N/S)_ time, which is really O(N^2). Expect it to take a while.
+
+Other factors in determining compaction schedule:
+* if a compaction is currently running and another one fires off, it will have no effect. It is safe.
+* if a compaction fires off and no new segment has been closed since the last compaction run, it will have no effect. It is safe.
+* compaction will use memory according to the segment size and is not very processor-intensive. It should be safe to run at any point.
+Since compaction is generally very safe, a reasonable compaction schedule is probably on the order of 15 minutes rather than 6 hours.
