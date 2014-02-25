@@ -1,17 +1,18 @@
 [[Home]]
 
-**Using Sirius**
+**1. Using Sirius**
 
 [[Getting started with Sirius]]  
 [[Configuring Sirius]]  
 [[How to Deploy Sirius]]  
 [Reference Applications](../sirius-reference-app)
 
-**Transaction log**
+**2. Transaction log**
 
 [Implementation](Transaction Log)
+
 [[Live-Compaction]]  
 
-*Other*
+**3. Other**
 [[Operational Goodness]]  
 [[Use Cases]]  
