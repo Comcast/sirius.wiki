@@ -10,7 +10,7 @@
 
 **Developing Sirius**
 
-[The Basics](Developing Basics)  
+[Getting Started](Developing Sirius)  
 [Contributing Guildelines](/Comcast/sirius/blob/master/CONTRIBUTING.md)  
 [License](/Comcast/sirius/blob/master/LICENSE)  
 
