@@ -17,7 +17,7 @@
 **Transaction Log**
 
 [Implementation](Transaction Log)  
-[[Live-Compaction]]  
+[[Live Compaction]]  
 [[waltool]]  
 
 **Other**
