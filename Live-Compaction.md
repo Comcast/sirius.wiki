@@ -66,4 +66,4 @@ Other factors in determining compaction schedule:
 * if a compaction is currently running and another one fires off, it will have no effect. It is safe.
 * if a compaction fires off and no new segment has been closed since the last compaction run, it will have no effect. It is safe.
 * compaction will use memory according to the segment size and is not very processor-intensive. It should be safe to run at any point.
-Since compaction is generally very safe, a reasonable compaction schedule is probably on the order of 15 minutes rather than 6 hours.
+* since compaction is generally very safe, a reasonable compaction schedule is probably on the order of 15 minutes rather than 6 hours.
