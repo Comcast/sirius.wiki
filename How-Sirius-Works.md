@@ -1,4 +1,4 @@
-#How it works
+====
 Sirius works internally by distributing updates across all nodes in the cluster. These updates must be applied in the same order across all nodes in the cluster to maintain consistency. This sequence is created by establishing a total ordering of all updates to the state stored by Sirius. Updates are not applied until their turn comes. When applying an update a serialized version is also stored, ahead of its application, in order to allow the state to be recovered in the event of a restart.
 
 When Sirius receives a request for an update it first decides an ordering using a variant of Multi-Paxos. There are ample discussions of what Paxos is and how it works available through various sites on the web. In particular this version is derived from the algorithm described in [Paxos Made Moderately Complex](http://www.cs.cornell.edu/home/rvr/Paxos/paxos.pdf). Once the Paxos algorithm arrives at a decision for the ordering it distributes this decision to the cluster. When nodes receive a new decision they notify the requesting client of the completion of ordering and queue it for application to the in-memory state.
