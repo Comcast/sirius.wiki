@@ -2,6 +2,6 @@ Sirius is a library for distributing and coordinating data updates amongst a clu
 
 Said another way: Sirius enables a cluster of nodes to keep developer-controlled in-memory data structures in sync and up-to-date, allowing I/O-free access to shared information.
 
------
+--
 
 For a hands-on guide to setting up a basic Sirius cluster, we recommend reading the [[Getting started with Sirius]] page. The details for Sirius configuration are on the [[Configuring Sirius]] page. Advanced deployment details are in the [[How to deploy Sirius]] page. For those who wish to delve into the technical details of the system the [[How Sirius works]] page is the starting point for exploring the internal details.
