@@ -5,7 +5,8 @@
 [[Getting started with Sirius]]  
 [[Configuring Sirius]]  
 [[How to Deploy Sirius]]  
-[Reference Applications](/Comcast/sirius-reference-app)
+[Reference Applications](/Comcast/sirius-reference-app)  
+[[Operational Goodness]]  
 
 **Transaction log**
 
@@ -15,8 +16,6 @@
 **Other**
 
 [[How Sirius Works]]  
-[[Operational Goodness]]  
-[[Use Cases]]  
 [[When to use Sirius]]  
 [Contributing](/Comcast/sirius/blob/master/CONTRIBUTING.md)  
 [License](/Comcast/sirius/blob/master/LICENSE)  
