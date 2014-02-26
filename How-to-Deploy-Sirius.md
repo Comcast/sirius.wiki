@@ -1,9 +1,8 @@
 ====
 
 Sirius is not a standalone application, so application deployment depends on the application using the library.  This
-could be a war running in a servlet container, a runnable jar, or maybe even a script.  That said, depending on data
-volume, fault tolerance and the systems it is running on, system requirements and setup strategies can become more
-relevant.
+could be a war running in a servlet container, a runnable jar, or maybe even a script.  That said, certain requirements
+need to be met for Sirius to run.
 
 ####System Requirements
 
@@ -29,10 +28,11 @@ To maintain decent throughput, consensus clusters should have 3, 5 or 7 nodes.
 
 ####Follow the Leader
 
-Not all Sirius nodes have to participate in consensus.  You can have nodes that use a cluster config where their
-endpoint is not represented.  In these situations, the node will periodically read data from the cluster in the cluster
-file, but will not be able to participate in write operations.  You can have as many read only nodes as you need with
-marginal impact on the system.
+Not all Sirius nodes have to participate in consensus.  You can have follower nodes that reference a cluster config
+where their endpoint is not present.  In these situations, the follower node will periodically update itself by
+comparing itself to a randomly selected node in the cluster config.  If the nodes are not in sync, the follower node
+will update itself by retrieving the out of sync data from the consensus node.  Clients cannot write to follower nodes.
+You can have as many follower nodes as you need with marginal impact on the system.
 
 ####Maintenance
 TODO:backup uberstore, jmx monitoring, etc.
