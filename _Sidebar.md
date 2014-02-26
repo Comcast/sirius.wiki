@@ -6,7 +6,6 @@
 [[Configuring Sirius]]  
 [[How to Deploy Sirius]]  
 [Reference Applications](/Comcast/sirius-reference-app)  
-[[Operational Goodness]]  
 
 **Developing Sirius**
 
