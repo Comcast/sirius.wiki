@@ -24,7 +24,7 @@ of machines makes little sense. For instance, assuming you have 4 nodes, 3 healt
 so only one can go down before write operations begin to fail.  So to maintain the same fault tolerance,
 3 nodes should be used instead (2 needed for consensus, one can go down).
 
-To maintain decent throughput, consensus clusters should have 3, 5 or 7 nodes.
+In the interest of write throughput, consensus clusters are often set up with 3, 5 or 7 nodes.
 
 ####Fast Follower Setup
 
