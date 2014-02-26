@@ -27,11 +27,17 @@ In the interest of write throughput, consensus clusters are often set up with 3,
 
 ####Fast Follower Setup
 
-Not all Sirius nodes have to participate in consensus. If a node references a cluster config
-where its endpoint is not present, it effectively turns off its ordering subsystem.  With this configuration, the node will not participate in ordering consensus, but it will still synchronize itself to a
-randomly selected node in the cluster config, "following" nodes in the ingest cluster. These nodes will not accept writes, and should be considered read-only, but will stay nearly up-to-date, and will not affect write throughput in the same way that adding nodes to the consensus cluster would.
+Not all Sirius nodes have to participate in consensus. If a node references a
+[cluster config](Configuring-Sirius#wiki-cluster-configuration)
+where its endpoint is not present, it effectively turns off its ordering subsystem.  With this configuration, the node
+will not participate in ordering consensus, but it will still synchronize itself to a randomly selected node in the
+[cluster config](Configuring-Sirius#wiki-cluster-configuration)
+, "following" nodes in the ingest cluster. These nodes will not accept writes, and should be considered
+read-only, but will stay nearly up-to-date, and will not affect write throughput in the same way that adding nodes to
+the consensus cluster would.
 
-Additionally, while they will not participate in consensus, follower nodes *will* serve catchup requests to other nodes. Given this, it is possible to set up interesting (and large) follower topologies, based on a small ingest-only cluster.
+Additionally, while they will not participate in consensus, follower nodes *will* serve catchup requests to other nodes.
+Given this, it is possible to set up interesting (and large) follower topologies, based on a small ingest-only cluster.
 
 ####Maintenance
 
@@ -59,7 +65,8 @@ first option, this option does not require the stopping of an active node and lo
 the backup process.
 1. The application program itself could back up its datastore using its own system to backup the data.
 
-TODO: jmx monitoring, etc.
+####JMX Monitoring
+![](siriusJMX.png)
 
 ####Hints and Tricks
 - Adding New Nodes - New nodes can be added during runtime by simply adding their endpoint to the
