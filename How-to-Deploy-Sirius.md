@@ -28,10 +28,11 @@ To maintain decent throughput, consensus clusters should have 3, 5 or 7 nodes.
 
 ####Fast Follower Setup
 
-Not all Sirius nodes have to participate in consensus.  You can have follower nodes that reference a cluster config
-where their endpoint is not present.  In these situations, the follower node will periodically synchronize itself to a
-randomly selected node in the cluster config.  Clients cannot write to follower nodes and should be treated as read only
-nodes.  You can have as many follower nodes as you need with marginal impact on the system.
+Not all Sirius nodes have to participate in consensus. If a nodes references a cluster config
+where its endpoint is not present, it effectively turns off its ordering subsystem.  With this configuration, the node will not participate in ordering consensus, but it will still synchronize itself to a
+randomly selected node in the cluster config, "following" nodes in the ingest cluster. These nodes will not accept writes, and should be considered read-only, but will stay nearly up-to-date, and will not affect write throughput in the same way that adding nodes to the consensus cluster would.
+
+Additionally, while they will not participate in consensus, follower nodes *will* serve catchup requests to other nodes. Given this, it is possible to set up interesting (and large) follower topologies, based on a small ingest-only cluster.
 
 ####Maintenance
 TODO:backup uberstore, jmx monitoring, etc.
@@ -41,7 +42,7 @@ TODO:backup uberstore, jmx monitoring, etc.
 [cluster config](Configuring-Sirius#wiki-cluster-configuration) file.  The file is polled periodically, which can be set
 with `SiriusConfiguration.MEMBERSHIP_CHECK_INTERVAL`.  The default is 30 seconds.
 
-- Catch Up - A new node will not be online until all data has been ingested.  In order to avoid consensus issues, it
-might be better to start it as a follower node and then add it to the cluster after catch up.  One could also scp the
+- Catchup - A new node will not be online until all data has been ingested.  In order to avoid consensus issues, it
+might be better to start it as a follower node and then add it to the cluster after catch up.  One could also copy the
 UberStore to the new node and then fire it up.  These methods could also be applied to a node that has been down for a
 long time.
