@@ -11,7 +11,6 @@ need to be met for Sirius to run.
 - Enough RAM for [[Live-Compaction]] if enabled
 - Enough disk space for the transaction logs
 - Akka ports are open between nodes (2552 by default)
-- [Cluster config](Configuring-Sirius#wiki-cluster-configuration) file is the same across all nodes
 
 ####Standard Setup
 
