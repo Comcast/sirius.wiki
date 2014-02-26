@@ -19,7 +19,7 @@ This will create a `target/sirius-standalone` directory, as well as a `target/si
 
 There are a few other scripts and tools in sirius-standalone. These are currently less supported than waltool, but may prove interesting.
 
-* _nodetool_ is similar in vision to waltool, but instead of targeting the log, it can connect to a specified Sirius node and interact with it via akka.
-* _sirius_interactive.sh_ fires up a scala repl and imports some useful Sirius classes
-* _compact_wal.sh_ is a helper script for offline compaction of legacy UberStores
-* _convert_to_segmented_wal.sh_ is a helper script for converting a legacy UberStore to a SegmentedUberStore, replacing the original
+* *nodetool* is similar in vision to waltool, but instead of targeting the log, it can connect to a specified Sirius node and interact with it via akka.
+* *sirius_interactive.sh* fires up a scala repl and imports some useful Sirius classes
+* *compact_wal.sh* is a helper script for offline compaction of legacy UberStores
+* *convert_to_segmented_wal.sh* is a helper script for converting a legacy UberStore to a SegmentedUberStore, replacing the original
