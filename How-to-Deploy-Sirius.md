@@ -28,7 +28,7 @@ In the interest of write throughput, consensus clusters are often set up with 3,
 
 ####Fast Follower Setup
 
-Not all Sirius nodes have to participate in consensus. If a nodes references a cluster config
+Not all Sirius nodes have to participate in consensus. If a node references a cluster config
 where its endpoint is not present, it effectively turns off its ordering subsystem.  With this configuration, the node will not participate in ordering consensus, but it will still synchronize itself to a
 randomly selected node in the cluster config, "following" nodes in the ingest cluster. These nodes will not accept writes, and should be considered read-only, but will stay nearly up-to-date, and will not affect write throughput in the same way that adding nodes to the consensus cluster would.
 
@@ -68,6 +68,6 @@ TODO: jmx monitoring, etc.
 with `SiriusConfiguration.MEMBERSHIP_CHECK_INTERVAL`.  The default is 30 seconds.
 
 - Catchup - A new node will not be online until all data has been ingested.  In order to avoid consensus issues, it
-might be better to start it as a follower node and then add it to the cluster after catch up.  One could also copy the
+might be better to start it as a follower node and then add it to the cluster after catchup.  One could also copy the
 UberStore to the new node and then fire it up.  These methods could also be applied to a node that has been down for a
 long time.
