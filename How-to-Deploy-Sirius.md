@@ -66,6 +66,10 @@ the backup process.
 1. The application program itself could back up its datastore using its own system to backup the data.
 
 ####JMX Monitoring
+Sirius permits self monitoring over JMX by exposing various managed beans.  All managed beans are under 
+the namespace `com.comcast.xfinity.sirius`. Please refer to a managed bean's scaladoc for attribute documentation.   
+
+
 ![](siriusJMX.png)
 
 ####Hints and Tricks
