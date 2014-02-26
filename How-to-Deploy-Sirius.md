@@ -26,13 +26,12 @@ so only one can go down before write operations begin to fail.  So to maintain t
 
 To maintain decent throughput, consensus clusters should have 3, 5 or 7 nodes.
 
-####Follow the Leader
+####Fast Follower Setup
 
 Not all Sirius nodes have to participate in consensus.  You can have follower nodes that reference a cluster config
-where their endpoint is not present.  In these situations, the follower node will periodically update itself by
-comparing itself to a randomly selected node in the cluster config.  If the nodes are not in sync, the follower node
-will update itself by retrieving the out of sync data from the consensus node.  Clients cannot write to follower nodes.
-You can have as many follower nodes as you need with marginal impact on the system.
+where their endpoint is not present.  In these situations, the follower node will periodically synchronize itself to a
+randomly selected node in the cluster config.  Clients cannot write to follower nodes and should be treated as read only
+nodes.  You can have as many follower nodes as you need with marginal impact on the system.
 
 ####Maintenance
 TODO:backup uberstore, jmx monitoring, etc.
