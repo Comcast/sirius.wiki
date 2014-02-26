@@ -22,13 +22,13 @@ Compaction consists of:
 ```
 There is no internal compaction of a segment. This may be a future enhancement.
 
-###Segment Merging
+####Segment Merging
 Merging is the process where adjacent compacted segments are combined. When two adjacent segments have an aggregate size less than the `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT`, and both have had their keys applied in compaction, they can be merged into one. After a round of compaction has finished, a round of merges will be triggered. The time to do this will be included in the "compaction time" metric. It shouldn't be much in the general case.
 
-### Configuring Live Compaction
+#### Configuring Live Compaction
 Live compaction can be enabled by setting the `SiriusConfiguration.COMPACTION_SCHEDULE_MINS` parameter to a non-zero value. This parameter specifies the number of minutes between compaction calls. It is set to 0 by default, which effectively turns compaction off. You should also choose a segment size (see below) and configure it with the `SiriusConfiguration.LOG_EVENTS_PER_SEGMENT` parameter.
 
-#### Choosing a Segment Size
+##### Choosing a Segment Size
 There are a number of factors that go into this decision, but first and foremost, you want your choice to satisfy the following statement:
 ```
 The system should be able to apply the keys of a newly-closed segment in compaction FASTER than a newly-opened segment fills up with new events. In other words, you should choose a segment size s.t. compaction can keep up with updates.
@@ -55,7 +55,7 @@ S > (50M * 250) / 35K =~ 360K
 ```
 Max Segment Size needs to be at least 360,000 or so.
 
-### Other Factors
+#### Other Factors
 
 Other factors in determining segment size:
 * Heap usage of compaction increases with Segment size. The exact amount will depend on your data set, but we've seen around 200MB per million events in a Segment. So, 2M will net you around 400MB of extra heap usage during compaction.
