@@ -16,3 +16,7 @@ Or sbt:
 ```
 sbt package
 ```
+
+####Contributing
+
+Please refer to our [Contributing Guildelines](/Comcast/sirius/blob/master/CONTRIBUTING.md) page.
