@@ -16,6 +16,13 @@ Or sbt:
 sbt package
 ```
 
+To build [[waltool]], run
+```
+sbt make-standalone
+```
+
+After running `make-standalone`, [[waltool]] is available at `target/sirius-standalone/bin/waltool`
+
 ####Contributing
 
 Please refer to our [Contributing Guildelines](/Comcast/sirius/blob/master/CONTRIBUTING.md) page.
