@@ -37,15 +37,15 @@ Additionally, while they will not participate in consensus, follower nodes *will
 ####Maintenance
 
 The included transaction log file system creates files on disk in the location in the Sirius configuration specified by
-the application as it configures the Sirius node. This directory will conatain the log files. The included implementation 
-may open the log files and index files at any time, as compactions can be triggered at any time. This trigger is based on 
+the application as it configures the Sirius node. This directory will contain the log files. The included implementation 
+may open the log files and index files at any time, as compaction can be triggered at any time. This trigger is based on 
 the size of the log segments and the frequency of transactions.
 
-This gives the application maintainers at least five options for backup and recovery stategies.
+This gives the application maintainers at least five options for backup and recovery strategies.
 
-1. The safest way to create backups of the transaction log files is to backup the files while a node is temporarilly shut 
+1. The safest way to create backups of the transaction log files is to backup the files while a node is temporarily shut 
 down. Each node will have a transaction log that will be able to rebuild the data store to its current state, so the data 
-can be sucessfully backed up by backing up a single node.
+can be successfully backed up by backing up a single node.
 1. If a node is part of a cluster and they have all started at the same initial transaction, then the log files will be 
 identical from node to node. The transaction logs can be copied from a temporarily stopped node to the recovered node. When 
 started the recovered node will process the transaction log files and start up in the same state as the node the transaction 
