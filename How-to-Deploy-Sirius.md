@@ -38,7 +38,7 @@ You can have as many follower nodes as you need with marginal impact on the syst
 TODO:backup uberstore, jmx monitoring, etc.
 
 ####Hints and Tricks
-- Adding new nodes - New nodes can be added during runtime by simply adding their endpoint to the
+- Adding New Nodes - New nodes can be added during runtime by simply adding their endpoint to the
 [cluster config](Configuring-Sirius#wiki-cluster-configuration) file.  The file is polled periodically, which can be set
 with `SiriusConfiguration.MEMBERSHIP_CHECK_INTERVAL`.  The default is 30 seconds.
 
