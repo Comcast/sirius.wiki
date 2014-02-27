@@ -22,5 +22,5 @@
 **Other**
 
 [[How Sirius Works]]  
-[[When to use Sirius]]
+[[When to use Sirius]]  
 [[Frequently Asked Questions]]  
