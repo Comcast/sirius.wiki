@@ -15,7 +15,7 @@
 
 **Transaction Log**
 
-[Implementation](Transaction Log)  
+[Implementation](/Comcast/sirius/wiki/Transaction+Log)  
 [[Live Compaction]]  
 [[waltool]]  
 
