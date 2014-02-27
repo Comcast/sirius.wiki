@@ -23,4 +23,4 @@
 
 [[How Sirius Works]]  
 [[When to use Sirius]]  
-[[Frequently Asked Questions]]  
+[FAQ](/Comcast/sirius/wiki/Frequently+Asked+Questions)
