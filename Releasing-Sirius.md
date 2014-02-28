@@ -23,7 +23,7 @@ The commits should be organized into three sections:
 See [1bda7c9c](https://github.com/Comcast/sirius/commit/1bda7c9cebb3e6a0b76f61d6fec08581272ac289) for an example.
 
 Once everything has been committed to your fork, send in a pull request for review.
-####2. Increment Version and Tag
+####2. Tag and Release
 ####3. Build and Deploy Scala Docs
 ####4. Deploy Scala Artifacts
 ####5. Increment Version to Next Snapshot
