@@ -1,6 +1,6 @@
 ####1. Make a Release Branch
 
-Create a separate branch for the release.
+Create a separate branch for the release, sirius uses [semantic versioning](http://semver.org/):
 
 ```bash
 git branch release-x.x.x
@@ -15,7 +15,7 @@ The commit message should contain every commit from the last release, which shou
 git log --pretty --oneline
 ```
 
-The commits should be organized into three sections:
+The commits should be organized into logical sections, for example
 * New Features
 * Bugfixes
 * Documentation/Project Maintenance
