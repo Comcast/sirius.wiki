@@ -41,4 +41,4 @@ This command will generate all scaladocs under `target/api`.  To upload, first n
 Just a placeholder until Sirius is open source
 
 ####5. Increment Version to Next Snapshot
-update files `pom.xml` and `build.sbt` with the next version appended with `-SNAPSHOT`.  Commit and send the pull request for review.  Only `pom.xml` and `build.sbt` should change in this commit.
+Update files `pom.xml` and `build.sbt` with the next version appended with `-SNAPSHOT`.  Commit and send the pull request for review.  Only `pom.xml` and `build.sbt` should change in this commit.
