@@ -20,6 +20,8 @@ The commits should be organized into logical sections, for example
 * Bugfixes
 * Documentation/Project Maintenance
 
+The body of the commit message should contain the most important changes since the last release.
+
 See [1bda7c9c](https://github.com/Comcast/sirius/commit/1bda7c9cebb3e6a0b76f61d6fec08581272ac289) for an example.
 
 Once everything has been committed to your fork, send in a pull request for review.
