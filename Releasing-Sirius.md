@@ -9,7 +9,7 @@ git checkout release-x.x.x
 
 Only two files should change in a release commit, `pom.xml` and `build.sbt`.  Also only the version number of the project should change in these files.
 
-The first line of the commit message should be **Release x.x.x**.  The next paragraph should contain the most important changes since the last release.  The next section contains every commit since the last release, which should be the output from
+The first line of the commit message should be **Release x.x.x**.  The next paragraph should contain the most important changes since the last release.  The last section contains every commit since the last release, which should be the output from
 
 ```bash
 git log --pretty --oneline
