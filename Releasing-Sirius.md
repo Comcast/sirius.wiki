@@ -35,7 +35,7 @@ Once a release has been performed, build the scaladoc by issuing the following c
 sbt doc
 ```
 
-This command will generate all scaladocs under `target/api`.  To upload, first navigate to the [siriusapi](https://console.aws.amazon.com/s3/home?region=us-west-2) bucket and delete everything in it by selecting all files and going to **Action** -> **Delete**.  Next do **Action** -> **Upload** and drag and drop all local files in `target/api` to the web interface.
+This command will generate all scaladocs under `target/api`.  To upload, first navigate to the [siriusapi](https://console.aws.amazon.com/s3/home?region=us-west-2) bucket and create a release folder with the name **release-x.x.x**.  Next do **Action** -> **Upload** and drag and drop all local files in `target/api` to the web interface inside the release folder you created.
 
 ####4. Deploy Scala Artifacts
 Just a placeholder until Sirius is open source
