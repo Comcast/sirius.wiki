@@ -13,7 +13,8 @@
 [Getting Started](/Comcast/sirius/wiki/Developing+Sirius)  
 [Contributing Guildelines](/Comcast/sirius/blob/master/CONTRIBUTING.md)  
 [License](/Comcast/sirius/blob/master/LICENSE)  
-[[Releasing Sirius]]
+[[Releasing Sirius]]  
+[Scaladocs](http://comcast.github.io/sirius/api/latest)  
 
 **Transaction Log**
 
