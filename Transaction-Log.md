@@ -8,7 +8,7 @@ Updates to the in-memory state are written to persistent storage via the transac
 Sirius includes an implementation of a transaction log that is fully featured and designed to work at a high level of performance. This implementation utilizes files on disk to store the transaction log events. The included transaction log implements [live compaction](Live-Compaction) of these events to keep the size of the log files from growing unchecked. 
 
 ####SiriusLog Interface
-The interface for the transaction log is defined as a Scala trait named [SiriusLog](/Comcast/sirius/blob/master/src/main/scala/com/comcast/xfinity/sirius/writeaheadlog/SiriusLog.scala).
+The interface for the transaction log is defined as a Scala trait named [SiriusLog](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.writeaheadlog.SiriusLog).
 
 SiriusLog defines the following functions:
 - writeEntry

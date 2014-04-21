@@ -1,5 +1,5 @@
 #Application Callback Methods
-These methods are used by the Sirius library to provide a request handler to Sirius so that the application can service the requests. The object, to accept and process these requests, must extend or mix-in the Scala trait [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala), in Java the class would implement it as an interface. 
+These methods are used by the Sirius library to provide a request handler to Sirius so that the application can service the requests. The object, to accept and process these requests, must extend or mix-in the Scala trait [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler), in Java the class would implement it as an interface. 
 
 There are three methods that need to be implemented. They are handlePut, handleGet, and handleDelete. These three methods will be used by Sirius in the processing of requests that are made to the corresponding enqueue methods of the Sirius library.
 

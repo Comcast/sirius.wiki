@@ -11,8 +11,8 @@ These steps are described in more detail below. The included examples use modifi
 ####Implementing a RequestHandler
 
 To use the Sirius library,
-[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) must be implemented.
-The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala)
+[RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler) must be implemented.
+The [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler)
 has three methods:
 
 - *handleGet(String key)* - retrieves data from the backend
@@ -20,7 +20,7 @@ has three methods:
 - *handleDelete(String key)* - deletes an item
 
 A complex Sirius application will probably have the backend logic separated into other classes, but to keep this
-example simple the [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala)
+example simple the [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler)
 will use a [ConcurrentHashMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentHashMap.html) as
 the backend implementation.  The
 [groovy reference application](https://github.com/Comcast/sirius-reference-app/blob/master/groovy/siriusShell.groovy#L142)
@@ -70,7 +70,7 @@ public class DefaultRequestHandler implements RequestHandler {
 }
 ```
 
-The [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) implementation
+The [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler) implementation
 is not used directly, but instead it is inserted into Sirius's workflow for updating and retrieving data from the
 in-memory datastore.  Although Sirius does not require a thread safe backend, in order to safely deal with concurrent
 backend operations (and avoid
@@ -83,9 +83,9 @@ maintainable with this interface, an implementor can make the datastore as simpl
 ####Configuring Sirius
 
 Before booting up Sirius, a
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) needs to
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) needs to
 be constructed.  The simplest
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) would
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) would
 look something like
 
 ```java
@@ -119,12 +119,12 @@ See [[Configuring Sirius]] for more configuration details
 
 ####Running Sirius
 
-Once [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) and
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) have been
+Once [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler) and
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) have been
 implemented and instantiated, use `SiriusFactory.createInstance(RequestHandler requestHandler,
 SiriusConfig siriusConfig)` to create a
-[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala) instance.  Before using
-[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala), one should wait until it is online.
+[Sirius](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/Sirius.html) instance.  Before using
+[Sirius](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/Sirius.html), one should wait until it is online.
 To do this, periodically check the `isOnline()` method.  For example
 
 ```java
@@ -149,7 +149,7 @@ When issue [#17](../issues/17) is done, this should be a lot easier.
 
 ####Using Sirius
 
-[Sirius](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/Sirius.scala) has the following methods
+[Sirius](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/Sirius.html) has the following methods
 
 - *Future<SiriusResult> enqueueGet(String key)*
 - *Future<SiriusResult> enqueuePut(String key, byte[])*
@@ -157,13 +157,13 @@ When issue [#17](../issues/17) is done, this should be a lot easier.
 - *boolean isOnline()*
 
 The data operations are very similar to data operations in
-[RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala).  When calling
+[RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler).  When calling
 `enqueuePut` or `enqueueDelete` the following occurs
 
 - nodes coordinate to reach consensus on ordering
 - data is sent to other nodes to ensure consistency
 - data is persisted to the UberStore
-- appropriate [RequestHandler](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/RequestHandler.scala) method
+- appropriate [RequestHandler](http://comcast.github.io/sirius/api/latest/index.html#com.comcast.xfinity.sirius.api.RequestHandler) method
 is called
 
 `enqueueGet(String key)` is rarely used.  Instead gets are generally performed directly against the underlying

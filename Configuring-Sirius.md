@@ -1,15 +1,15 @@
 ====
 
 Sirius requires a
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) instance
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) instance
 and a cluster configuration file for configuration.  For details on how these configurations are used in a Sirius 
 application, see [[Getting started with Sirius]].  Configuration is discussed below.
 
 ####Common SiriusConfiguration Options
 For a full list of configuration options, see the
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) source
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) source
 code (TODO: make this a link to the scala doc when available).  The most common
-[SiriusConfiguration] (../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) options are listed
+[SiriusConfiguration] (http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) options are listed
 below.
 
 - *sirius.akka.host* (`SiriusConfiguration.HOST()`) - specifies the akka host name that the application listens to for
@@ -30,7 +30,7 @@ akka.tcp://sirius-system@baz.com:2552/user/sirius
 ```
 
 As discussed above, if a node is participating in the cluster, the host property `sirius.akka.host` in
-[SiriusConfiguration](../blob/master/src/main/scala/com/comcast/xfinity/sirius/api/SiriusConfiguration.scala) must be
+[SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) must be
 the same as what is listed in the cluster configuration file.  One can't use the ip in one place while using the host in
 another.
 
