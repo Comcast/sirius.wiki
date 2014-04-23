@@ -1,11 +1,11 @@
 ====
-In order to help evaluate the Sirius library for use in your application, we have compiled a list of considerations that should be helpful in your evaluation. While Sirius could hold all of the applications data, it does not have to. If your data can be separated into multiple segments with varied access methods and patterns, it may be helpful to answer these questions multiple times, once for each segment of your application's data.
+To help evaluate the Sirius library for use in your application, we have compiled a list of considerations that should help in your evaluation. While Sirius could hold all of the applications data, it does not have to. If your data can be separated into multiple segments with varied access methods and patterns, it may be helpful to answer these questions multiple times, once for each segment of your application's data.
 
 ====
 ####Reference Data Set
 Sirius is designed to work well with *reference data sets*. 
 
-A reference dataset is a set of data that is one where the size of the dataset is relatively small, has a high read/write ratio, and can be updated asynchronously. While small is a relative term the reference dataset should typically be able to be contained in the memory of a reasonably equipped server. Typically this means that the data should take no more than up a few tens of GB in memory. The data should be updated far less frequently than they are read. Also latency in the updates to the data should not be visible to the vast majority of the users. The users will get the updates but in general will not be sensitive to time it takes from the moment the update was made and the moment when the update is available to them. 
+A reference dataset is a set of data where the collective size of the data is relatively small, has a high read/write ratio, and can be updated asynchronously. While small is a relative term, the reference dataset should be contained in the memory of a reasonably equipped server. Typically this means that the data should take no more than a few tens of GB in memory. The data should be updated far less frequently than they are read. Also latency in the updates to the data should not be visible to the vast majority of the users. The users will get the updates but in general will not be sensitive to the time it takes from the moment the update was made and the moment when the update is available to them. 
 
 If you can answer yes to several of the following questions your application may utilize a *reference data set*, and Sirius would be a good fit for your application:
 (Answering no to one or more of these questions may indicate that Sirius is not a good fit)
