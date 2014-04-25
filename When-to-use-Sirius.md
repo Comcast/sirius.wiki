@@ -1,5 +1,5 @@
 ====
-To help evaluate the Sirius library for use in your application, we have compiled a list of considerations that should help in your evaluation. While Sirius could hold all of the applications data, it does not have to. If your data can be separated into multiple segments with varied access methods and patterns, it may be helpful to answer these questions multiple times, once for each segment of your application's data.
+To help evaluate the Sirius library for use in your application, we have compiled a list of considerations that should help in your evaluation. While Sirius could hold all of the application's data, it does not have to. If your data can be separated into multiple segments with varied access methods and patterns, it may be helpful to answer these questions multiple times, once for each segment of your application's data.
 
 ====
 ####Reference Data Set
