@@ -15,7 +15,7 @@
 [License](/Comcast/sirius/blob/master/LICENSE)  
 [[Releasing Sirius]]  
 [Scaladocs](http://comcast.github.io/sirius/api/latest)  
-[[Test Timout Failures]]  
+[[Test Timeout Failures]]  
 
 **Transaction Log**
 
