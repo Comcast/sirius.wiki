@@ -2,4 +2,4 @@ Travis has extremely underpowered instances which cause certain tests to timeout
 
 * should be able to make progress with SSL turned on FAILED 
 [info] Membership did not reach expected size: expected 3, got List(3, 3, 3) (FullSystemITest.scala:172)
-Addressed by pr #71
+Addressed by pr [#71](https://github.com/Comcast/sirius/pull/71)
