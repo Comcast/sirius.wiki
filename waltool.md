@@ -1,7 +1,7 @@
-Sirius ships with a command-line operations tool, _waltool_. _waltool_ primarily allows for the manipulation of the SiriusLog.
+Sirius ships with a command-line operations tool, _waltool_. _waltool_ primarily allows for the manipulation of the [SiriusLog](http://comcast.github.io/sirius/api/latest/#com.comcast.xfinity.sirius.writeaheadlog.SiriusLog).
 
 #### Functionality
-* log format conversion between UberStore versions
+* log format conversion between [UberStore](http://comcast.github.io/sirius/api/latest/#com.comcast.xfinity.sirius.uberstore.UberStore) versions
 * print the last few entries in the log in human-readable format (similar to the unix _tail_ command)
 * log filtering on keys via regular expression (similar to the unix _grep_ command)
 * offline compaction
@@ -22,4 +22,4 @@ There are a few other scripts and tools in sirius-standalone. These are currentl
 * *nodetool* is similar in vision to waltool, but instead of targeting the log, it can connect to a specified Sirius node and interact with it via akka.
 * *sirius_interactive.sh* fires up a scala repl and imports some useful Sirius classes
 * *compact_wal.sh* is a helper script for offline compaction of legacy UberStores
-* *convert_to_segmented_wal.sh* is a helper script for converting a legacy UberStore to a SegmentedUberStore, replacing the original
+* *convert_to_segmented_wal.sh* is a helper script for converting a legacy UberStore to a [SegmentedUberStore](http://comcast.github.io/sirius/api/latest/#com.comcast.xfinity.sirius.uberstore.segmented.SegmentedUberStore), replacing the original
