@@ -8,7 +8,7 @@ application, see [[Getting started with Sirius]].  Configuration is discussed be
 ####Common SiriusConfiguration Options
 For a full list of configuration options, see the
 [SiriusConfiguration](http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) source
-code (TODO: make this a link to the scala doc when available).  The most common
+code.  The most common
 [SiriusConfiguration] (http://comcast.github.io/sirius/api/latest/com/comcast/xfinity/sirius/api/SiriusConfiguration.html) options are listed
 below.
 
