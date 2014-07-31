@@ -11,7 +11,7 @@ Since the cluster config file is based on akka addresses, the cluster membership
 It is recommended that users specify the protocol in the cluster config with the new-style prefixes, instead of the old. The old-style will eventually be deprecated and support will be removed.
 
 #### SSL Support
-The 1.2.0 release includes support for akka over SSL. See commit 10e5116 for more details, including the additions to the SiriusConfiguration object. To enable SSL, you will need to set all of the following:
+The 1.2.0 release includes support for akka over SSL. See commit 10e5116 for more details, including the additions to the [SiriusConfiguration](http://comcast.github.io/sirius/api/latest/#com.comcast.xfinity.sirius.api.SiriusConfiguration) object. To enable SSL, you will need to set all of the following:
 * ENABLE_SSL
 * KEY_STORE_LOCATION
 * KEY_STORE_PASSWORD
