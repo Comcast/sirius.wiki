@@ -6,7 +6,12 @@
 [[Configuring Sirius]]  
 [[How to Deploy Sirius]]  
 [Reference Applications](/Comcast/sirius-reference-app)  
+
+**Migrations and Release Notes**
+
 [[Migration Guide 1.1.x to 1.2.x]]  
+[[Release Notes 2.0.0]]  
+[[Migration Guide 1.2.x to 2.0.x]]  
 
 **Developing Sirius**
 
