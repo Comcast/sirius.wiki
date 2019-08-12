@@ -10,7 +10,7 @@ Sirius ships with a command-line operations tool, _waltool_. _waltool_ primarily
 #### Building waltool
 To make waltool, build the sirius-standalone distribution package:
 ```
-sbt make-standalone
+sbt makeStandalone
 ```
 
 This will create a `target/sirius-standalone` directory, as well as a `target/sirius-standalone.tgz` distributable. waltool lives in sirius-standalone/bin/waltool. Invoke it with no parameters for a usage statement.
