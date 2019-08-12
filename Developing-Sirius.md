@@ -18,10 +18,10 @@ sbt package
 
 To build [[waltool]], run
 ```
-sbt make-standalone
+sbt makeStandalone
 ```
 
-After running `make-standalone`, [[waltool]] is available at `target/sirius-standalone/bin/waltool`
+After running `makeStandalone`, [[waltool]] is available at `target/sirius-standalone/bin/waltool`
 
 ####Contributing
 
